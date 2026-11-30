@@ -3,7 +3,10 @@ import path from 'path'
 import { createRegistry } from '@/lib/content/registry'
 import { buildAlternates, ogLocale } from '@/lib/seo'
 import { buildSitemap } from '@/lib/sitemap'
-import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/schema'
+import {
+  buildArticleSchema, buildBreadcrumbSchema, buildOrganizationSchema, buildWebSiteSchema, buildAboutPageSchema,
+  ORGANIZATION_ID, WEBSITE_ID,
+} from '@/lib/schema'
 
 const registry = createRegistry(path.join(__dirname, 'fixtures/content'), { includeStaticPages: false })
 const BASE = 'https://www.slitter.ai'
@@ -83,6 +86,38 @@ describe('結構化資料', () => {
     expect(schema.datePublished).toBe('2026-03-01')
     expect(schema.dateModified).toBe('2026-04-01')
     expect(schema.inLanguage).toBe('en')
+  })
+
+  it('組織與網站有固定 @id，中英文指向同一個實體', () => {
+    expect(ORGANIZATION_ID).toBe('https://www.slitterline.com/#organization')
+    expect(WEBSITE_ID).toBe(`${BASE}/#website`)
+    for (const locale of ['en', 'zh-TW'] as const) {
+      const org = buildOrganizationSchema(locale) as Record<string, any>
+      expect(org['@id']).toBe(ORGANIZATION_ID)
+      expect(org.url).toBe('https://www.slitterline.com')
+      const site = buildWebSiteSchema(locale) as Record<string, any>
+      expect(site['@id']).toBe(WEBSITE_ID)
+      expect(site.publisher['@id']).toBe(ORGANIZATION_ID)
+      expect(site.copyrightHolder['@id']).toBe(ORGANIZATION_ID)
+    }
+  })
+
+  it('關於頁的主體是道德煜企業，並屬於 slitter.ai 網站', () => {
+    const schema = buildAboutPageSchema('zh-TW') as Record<string, any>
+    expect(schema['@type']).toBe('AboutPage')
+    expect(schema.url).toBe(`${BASE}/zh-TW/about`)
+    expect(schema.isPartOf['@id']).toBe(WEBSITE_ID)
+    expect(schema.mainEntity['@id']).toBe(ORGANIZATION_ID)
+    expect(schema.mainEntity.name).toBe('道德煜企業有限公司')
+  })
+
+  it('文章屬於 slitter.ai 網站，作者與發行者是同一個組織', () => {
+    const schema = buildArticleSchema({
+      locale: 'en', title: 'A', description: 'A.', path: '/wiki/a', publishedAt: '2026-03-01', updatedAt: '2026-04-01',
+    }) as Record<string, any>
+    expect(schema.isPartOf['@id']).toBe(WEBSITE_ID)
+    expect(schema.author['@id']).toBe(ORGANIZATION_ID)
+    expect(schema.publisher['@id']).toBe(ORGANIZATION_ID)
   })
 
   it('Breadcrumb 網址一律使用 www.slitter.ai', () => {

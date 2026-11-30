@@ -4,6 +4,8 @@ import { buildMetadata } from '@/lib/seo'
 import { SITE, officialLink } from '@/data/site'
 import Breadcrumb from '@/components/Breadcrumb'
 import CTA from '@/components/CTA'
+import SchemaScript from '@/components/SchemaScript'
+import { buildAboutPageSchema } from '@/lib/schema'
 import type { Locale } from '@/lib/i18n'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }) {
@@ -18,6 +20,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
 
   return (
     <article className="max-w-4xl mx-auto px-4 py-12">
+      <SchemaScript schemas={[buildAboutPageSchema(locale)]} />
       <Breadcrumb currentPath={`${base}/about`} items={[{ name: tb('home'), href: base }, { name: t('heading') }]} />
       <h1>{t('heading')}</h1>
 

@@ -6,15 +6,22 @@ export const SCHEMA_BASE_URL = SITE.url
 
 export type SchemaObject = Record<string, unknown>
 
+// 固定的 @id 讓各頁的 Organization／WebSite 被視為同一個實體：
+// slitter.ai 這個網站，由 slitterline.com 的道德煜企業發行。
+export const ORGANIZATION_ID = `${SITE.company.website}/#organization`
+export const WEBSITE_ID = `${SITE.url}/#website`
+
 function organization(locale: Locale = 'en'): SchemaObject {
   return {
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE.company.name[locale],
     alternateName: locale === 'en' ? SITE.company.name['zh-TW'] : SITE.company.name.en,
     url: SITE.company.website,
     foundingDate: String(SITE.company.founded),
     email: SITE.contact.email,
     telephone: SITE.contact.phone,
+    address: { '@type': 'PostalAddress', addressCountry: SITE.company.country },
     sameAs: [SITE.company.website],
   }
 }
@@ -27,10 +34,24 @@ export function buildWebSiteSchema(locale: Locale = 'en'): SchemaObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: SITE.name,
     url: `${SITE.url}/${locale}`,
     inLanguage: locale,
     publisher: organization(locale),
+    copyrightHolder: { '@id': ORGANIZATION_ID },
+  }
+}
+
+// 關於頁：主體是道德煜企業，並標明屬於 slitter.ai 網站
+export function buildAboutPageSchema(locale: Locale = 'en'): SchemaObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: `${SITE.url}/${locale}/about`,
+    inLanguage: locale,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: organization(locale),
   }
 }
 
@@ -58,6 +79,7 @@ export function buildArticleSchema({
     inLanguage: locale,
     datePublished: publishedAt,
     dateModified: updatedAt,
+    isPartOf: { '@id': WEBSITE_ID },
     author: organization(locale),
     publisher: organization(locale),
   }
