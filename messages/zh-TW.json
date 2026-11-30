@@ -95,7 +95,7 @@
     "calculatorTitle": "間隙計算機",
     "calculatorDesc": "依材料與厚度算出起始刀具間隙。",
     "dataTitle": "間隙數據表",
-    "dataDesc": "本站使用的所有間隙數值與來源。",
+    "dataDesc": "本站使用的所有間隙數值，集中在同一張表。",
     "viewAll": "查看所有文章",
     "browseGuides": "查看所有指南",
     "open": "開啟",
