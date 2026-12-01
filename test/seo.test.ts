@@ -66,6 +66,7 @@ describe('buildSitemap', () => {
     expect(enAlpha?.alternates?.languages).toEqual({
       en: `${BASE}/en/wiki/alpha`,
       'zh-TW': `${BASE}/zh-TW/wiki/alpha`,
+      'x-default': `${BASE}/en/wiki/alpha`,
     })
     const beta = entries.find(e => e.url === `${BASE}/zh-TW/wiki/beta`)
     expect(beta?.alternates?.languages).toEqual({ 'zh-TW': `${BASE}/zh-TW/wiki/beta` })

@@ -18,7 +18,7 @@ export function buildLlmsTxt(reg: Registry = defaultRegistry): string {
     `> Technical knowledge base on metal slitting machines, slitter knives and arbor spacers, published by ${company.name.en} (${company.name['zh-TW']}), a Taiwanese manufacturer founded in ${company.founded}.`,
     '',
     'English and Traditional Chinese pages are separate. A page appears in a language only if it was written in that language.',
-    `Full text: ${SITE.url}/llms-full.en.txt (English), ${SITE.url}/llms-full.zh-TW.txt (Traditional Chinese).`,
+    `Full text: ${SITE.url}/llms-full.en.txt (English), ${SITE.url}/llms-full.zh-TW.txt (Traditional Chinese), ${SITE.url}/llms-full.txt (both).`,
     '',
     '## Key Facts',
     '',
@@ -49,6 +49,6 @@ export function mdxToText(body: string, locale: Locale): string {
 export function buildLlmsFull(locale: Locale, reg: Registry = defaultRegistry): string {
   const pages = reg.listPages(locale).filter(p => p.body)
   return pages
-    .map(p => [`# ${p.title}`, '', `URL: ${absoluteUrl(locale, p.path)}`, `Updated: ${p.updatedAt}`, '', mdxToText(p.body!, locale)].join('\n'))
+    .map(p => [`# ${p.title}`, '', `URL: ${absoluteUrl(locale, p.path)}`, `Updated: ${p.updatedAt}`, ...(p.author ? [`Author: ${p.author}`] : []), '', ...(p.summary?.length ? [...p.summary.map(t => `- ${t}`), ''] : []), mdxToText(p.body!, locale)].join('\n'))
     .join('\n\n---\n\n') + '\n'
 }

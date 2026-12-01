@@ -22,6 +22,8 @@ export type PageEntry = {
   updatedAt: string
   reviewedAt?: string
   reviewer?: string
+  // 具名作者（近期更新的文章）
+  author?: string
   keywords?: string[]
   faqs?: FaqItem[]
   // 文章標題下方的「重點摘要」，每條一句
@@ -38,13 +40,13 @@ export type Registry = {
 
 // TSX 頁面：每個語系都提供，標題與描述來自 messages/<locale>.json 的 pages.<key>
 const STATIC_PAGES: { key: string; section: Section; path: string; updatedAt: string }[] = [
-  { key: 'home', section: 'home', path: '', updatedAt: '2026-11-09' },
+  { key: 'home', section: 'home', path: '', updatedAt: '2026-12-01' },
   { key: 'wiki', section: 'index', path: '/wiki', updatedAt: '2026-11-09' },
   { key: 'guide', section: 'index', path: '/guide', updatedAt: '2026-11-09' },
   { key: 'tools', section: 'index', path: '/tools', updatedAt: '2026-11-09' },
-  { key: 'calculator', section: 'tool', path: '/tools/clearance-calculator', updatedAt: '2026-11-09' },
-  { key: 'clearanceData', section: 'data', path: '/data/slitting-clearance', updatedAt: '2026-11-09' },
-  { key: 'about', section: 'company', path: '/about', updatedAt: '2026-11-09' },
+  { key: 'calculator', section: 'tool', path: '/tools/clearance-calculator', updatedAt: '2026-12-01' },
+  { key: 'clearanceData', section: 'data', path: '/data/slitting-clearance', updatedAt: '2026-11-24' },
+  { key: 'about', section: 'company', path: '/about', updatedAt: '2026-12-01' },
   { key: 'contact', section: 'company', path: '/contact', updatedAt: '2026-11-09' },
 ]
 
@@ -78,6 +80,7 @@ function readMdxPages(rootDir: string, locale: Locale): PageEntry[] {
         updatedAt: String(data.updatedAt),
         reviewedAt: data.reviewedAt ? String(data.reviewedAt) : undefined,
         reviewer: data.reviewer ? String(data.reviewer) : undefined,
+        author: data.author ? String(data.author) : undefined,
         keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : undefined,
         faqs: Array.isArray(data.faqs)
           ? (data.faqs as FaqItem[]).map(f => ({ q: resolveDataTokens(f.q), a: resolveDataTokens(f.a) }))

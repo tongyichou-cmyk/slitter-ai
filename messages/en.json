@@ -76,6 +76,7 @@
     "published": "Published",
     "updated": "Updated",
     "faq": "Frequently Asked Questions",
+    "author": "Author",
     "keyTakeaways": "Key takeaways",
     "readArticle": "Read article",
     "articleCount": "{count, plural, one {# article} other {# articles}}"

@@ -62,6 +62,7 @@ export function buildArticleSchema({
   path,
   publishedAt,
   updatedAt,
+  author,
 }: {
   locale: Locale
   title: string
@@ -69,6 +70,7 @@ export function buildArticleSchema({
   path: string
   publishedAt: string
   updatedAt: string
+  author?: string
 }): SchemaObject {
   return {
     '@context': 'https://schema.org',
@@ -80,7 +82,7 @@ export function buildArticleSchema({
     datePublished: publishedAt,
     dateModified: updatedAt,
     isPartOf: { '@id': WEBSITE_ID },
-    author: organization(locale),
+    author: author ? { '@type': 'Person', name: author, worksFor: organization(locale) } : organization(locale),
     publisher: organization(locale),
   }
 }

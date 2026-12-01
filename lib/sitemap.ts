@@ -13,6 +13,8 @@ export function buildSitemap(reg: Registry = defaultRegistry): SitemapEntry[] {
     for (const page of reg.listPages(locale)) {
       const languages: Record<string, string> = {}
       for (const alt of reg.getAlternates(page.path)) languages[alt.locale] = absoluteUrl(alt.locale, alt.path)
+      // 與頁面 HTML 的 hreflang 一致：有英文版時以英文為 x-default
+      if (languages.en) languages['x-default'] = languages.en
       entries.push({ url: absoluteUrl(locale, page.path), lastModified: page.updatedAt, alternates: { languages } })
     }
   }

@@ -40,7 +40,7 @@ export default async function ArticleView({ locale, page }: { locale: Locale; pa
 
   return (
     <>
-      <SchemaScript schemas={[buildArticleSchema({ locale, title: page.title, description: page.description, path: page.path, publishedAt: page.publishedAt, updatedAt: page.updatedAt })]} />
+      <SchemaScript schemas={[buildArticleSchema({ locale, title: page.title, description: page.description, path: page.path, publishedAt: page.publishedAt, updatedAt: page.updatedAt, author: page.author })]} />
 
       <article className="max-w-4xl mx-auto px-4 py-12">
         <Breadcrumb
@@ -49,8 +49,9 @@ export default async function ArticleView({ locale, page }: { locale: Locale; pa
         />
 
         <p className="text-xs text-gray-500 font-mono">
+          {page.author && <>{ta('author')} <span className="text-gray-700">{page.author}</span> · </>}
           {ta('published')} <time dateTime={page.publishedAt}>{page.publishedAt}</time>
-          {page.updatedAt !== page.publishedAt && (
+          {(page.author || page.updatedAt !== page.publishedAt) && (
             <> · {ta('updated')} <time dateTime={page.updatedAt}>{page.updatedAt}</time></>
           )}
         </p>

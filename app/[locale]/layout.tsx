@@ -35,6 +35,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? ''
 
+// 只接受 en 與 zh-TW；其他第一層路徑（例如 /foo.txt）直接 404，不會進到頁面而出錯
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return locales.map(locale => ({ locale }))
 }
