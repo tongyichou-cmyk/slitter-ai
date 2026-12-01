@@ -7,11 +7,18 @@ import { buildArticleSchema } from '@/lib/schema'
 const registry = createRegistry(path.join(__dirname, '..', 'content'))
 const AUTHOR = { 'zh-TW': '周彤奕', en: 'Dan Chou' } as const
 
+// 只有作者逐篇審定過（網站文案有定稿）的文章具名
+const REVIEWED = {
+  'zh-TW': ['slitter-knife-materials', 'knife-regrinding', 'slitting-defects', 'stripper-rings', 'slitting-line-changeover', 'arbor-spacers', 'lightweight-spacers', 'slitting-machine', 'slitting-process'],
+  en: ['slitting-machine', 'slitting-defects'],
+} as const
+
 describe.each(['zh-TW', 'en'] as const)('作者（%s）', locale => {
-  const recent = registry.listPages(locale).filter(p => p.body && p.updatedAt >= '2026-09-01')
-  it('9 月以後更新的文章都具名作者', () => {
-    expect(recent.length).toBeGreaterThan(0)
-    for (const p of recent) expect(p.author, p.path).toBe(AUTHOR[locale])
+  const pages = registry.listPages(locale).filter(p => p.body)
+  it('只有審定過的文章具名作者，其餘不具名', () => {
+    const named = pages.filter(p => p.author).map(p => p.path.split('/').pop()).sort()
+    expect(named).toEqual([...REVIEWED[locale]].sort())
+    for (const p of pages.filter(p => p.author)) expect(p.author, p.path).toBe(AUTHOR[locale])
   })
 })
 
