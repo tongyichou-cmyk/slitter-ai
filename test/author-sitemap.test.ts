@@ -5,7 +5,7 @@ import { buildSitemap } from '@/lib/sitemap'
 import { buildArticleSchema } from '@/lib/schema'
 
 const registry = createRegistry(path.join(__dirname, '..', 'content'))
-const AUTHOR = { 'zh-TW': '周彤奕', en: 'Tongyi Chou' } as const
+const AUTHOR = { 'zh-TW': '周彤奕', en: 'Dan Chou' } as const
 
 describe.each(['zh-TW', 'en'] as const)('作者（%s）', locale => {
   const recent = registry.listPages(locale).filter(p => p.body && p.updatedAt >= '2026-09-01')
