@@ -104,7 +104,17 @@
     "factFounded": "Founded",
     "factCertification": "Certification",
     "factLanguages": "Languages",
-    "factLanguagesValue": "English, Traditional Chinese"
+    "factLanguagesValue": "English, Traditional Chinese",
+    "quickHeading": "Start here",
+    "quick_clearance_title": "Calculate clearance",
+    "quick_clearance_desc": "Enter material and thickness to get a starting knife clearance.",
+    "quick_defects_title": "Diagnose defects",
+    "quick_defects_desc": "Burrs, edge wave and knife marks, traced from symptom to cause.",
+    "quick_selection_title": "Choose a machine",
+    "quick_selection_desc": "Five decisions to make before you buy a slitting machine.",
+    "group_machine": "Slitting machines",
+    "group_knife": "Slitter knives",
+    "group_arbor": "Arbors and tooling"
   },
   "wikiIndex": {
     "heading": "Knowledge Base",

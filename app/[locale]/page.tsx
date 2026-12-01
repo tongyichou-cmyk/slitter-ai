@@ -8,6 +8,7 @@ import SchemaScript from '@/components/SchemaScript'
 import CTA from '@/components/CTA'
 import QuickFacts from '@/components/QuickFacts'
 import type { Locale } from '@/lib/i18n'
+import { QUICK_LINKS, TOPIC_GROUPS } from '@/lib/home'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }) {
   return buildMetadata({ locale, path: '' })
@@ -68,26 +69,55 @@ export default async function HomePage({ params: { locale } }: { params: { local
       </div>
 
       <div className="max-w-[1200px] mx-auto px-4 lg:px-6 py-6 lg:py-10">
-        <section id="knowledge" className="mb-10">
-          <h2 style={sectionHeadingStyle}>{t('knowledgeHeading')}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {articles.map(page => (
+        <section id="start" className="mb-10">
+          <h2 style={sectionHeadingStyle}>{t('quickHeading')}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {QUICK_LINKS.map(q => (
               <Link
-                key={page.path}
-                href={`${base}${page.path}`}
-                className="knowledge-card block no-underline rounded"
-                style={{ background: '#FFFFFF', border: '1px solid #D8CFC4', padding: '20px' }}
+                key={q.key}
+                href={`${base}${q.path}`}
+                className="block no-underline rounded p-5 transition-colors hover:border-[#B8860B]"
+                style={{ background: '#FFFFFF', border: '1px solid #D8CFC4', borderTop: '3px solid #B8860B' }}
               >
-                <h3 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: '16px', fontWeight: 600, color: '#1A1512', marginBottom: '8px' }}>
-                  {page.title}
-                </h3>
-                <p className="mb-3 line-clamp-3" style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: '14px', color: '#4A3F35', lineHeight: 1.7 }}>
-                  {page.description}
+                <p style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: '18px', fontWeight: 600, color: '#1A1512', marginBottom: '6px' }}>
+                  {t(`quick_${q.key}_title`)}
                 </p>
-                <span className="font-mono text-[11px]" style={{ color: '#B8860B' }}>{ta('readArticle')} →</span>
+                <p className="mb-2" style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: '#4A3F35', lineHeight: 1.6 }}>{t(`quick_${q.key}_desc`)}</p>
+                <span className="font-mono text-[11px]" style={{ color: '#B8860B' }}>{t('open')} →</span>
               </Link>
             ))}
           </div>
+        </section>
+
+        <section id="knowledge" className="mb-10">
+          <h2 style={sectionHeadingStyle}>{t('knowledgeHeading')}</h2>
+          {TOPIC_GROUPS.map(group => {
+            const pages = group.paths.map(p => articles.find(a => a.path === p)).filter((a): a is NonNullable<typeof a> => !!a)
+            if (pages.length === 0) return null
+            return (
+              <div key={group.key} className="mb-6">
+                <h3 className="font-mono text-[12px] uppercase tracking-widest mb-3" style={{ color: '#8A6A2E' }}>{t(`group_${group.key}`)}</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pages.map(page => (
+                    <Link
+                      key={page.path}
+                      href={`${base}${page.path}`}
+                      className="knowledge-card block no-underline rounded"
+                      style={{ background: '#FFFFFF', border: '1px solid #D8CFC4', padding: '20px' }}
+                    >
+                      <h4 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: '16px', fontWeight: 600, color: '#1A1512', marginBottom: '8px' }}>
+                        {page.title}
+                      </h4>
+                      <p className="mb-3 line-clamp-3" style={{ fontFamily: 'var(--font-body), Georgia, serif', fontSize: '14px', color: '#4A3F35', lineHeight: 1.7 }}>
+                        {page.description}
+                      </p>
+                      <span className="font-mono text-[11px]" style={{ color: '#B8860B' }}>{ta('readArticle')} →</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
           <div className="mt-5">
             <Link href={`${base}/wiki`} className={outlineButton} style={{ border: '1px solid #B8860B', color: '#B8860B' }}>
               {t('viewAll')} →

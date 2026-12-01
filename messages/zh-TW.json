@@ -104,7 +104,17 @@
     "factFounded": "成立",
     "factCertification": "認證",
     "factLanguages": "語言",
-    "factLanguagesValue": "英文、繁體中文"
+    "factLanguagesValue": "英文、繁體中文",
+    "quickHeading": "從這裡開始",
+    "quick_clearance_title": "算間隙",
+    "quick_clearance_desc": "輸入材料與厚度，算出起始刀具間隙。",
+    "quick_defects_title": "查缺陷",
+    "quick_defects_desc": "毛邊、邊波、刀痕，依現象找原因。",
+    "quick_selection_title": "選機台",
+    "quick_selection_desc": "買分條機之前要做的五項決策。",
+    "group_machine": "分條機",
+    "group_knife": "分條刀",
+    "group_arbor": "刀軸與配件"
   },
   "wikiIndex": {
     "heading": "知識庫",
