@@ -94,6 +94,13 @@ a:hover { text-decoration: underline; }
   .article-body pre code { background: none; padding: 0; }
 
   /* 表格：外層可橫向捲動，手機不會撐破版面 */
+  .article-body .key-takeaways {
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+    border-radius: 4px; padding: 14px 18px; margin-top: 1.2em;
+  }
+  .article-body .key-takeaways-title { font-weight: 600; color: var(--mocha); font-size: 0.95rem; }
+  .article-body .key-takeaways ul { margin-top: 0.5em; }
+  .article-body .key-takeaways li { font-size: 15px; line-height: 1.7; }
   .article-body .table-wrap { margin-top: 1.4em; margin-bottom: 0.4em; }
   .table-wrap {
     overflow-x: auto;

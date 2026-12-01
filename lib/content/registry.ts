@@ -24,6 +24,8 @@ export type PageEntry = {
   reviewer?: string
   keywords?: string[]
   faqs?: FaqItem[]
+  // 文章標題下方的「重點摘要」，每條一句
+  summary?: string[]
   // MDX 內文；TSX 頁面沒有
   body?: string
 }
@@ -79,6 +81,9 @@ function readMdxPages(rootDir: string, locale: Locale): PageEntry[] {
         keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : undefined,
         faqs: Array.isArray(data.faqs)
           ? (data.faqs as FaqItem[]).map(f => ({ q: resolveDataTokens(f.q), a: resolveDataTokens(f.a) }))
+          : undefined,
+        summary: Array.isArray(data.summary)
+          ? (data.summary as unknown[]).map(t => resolveDataTokens(String(t)))
           : undefined,
         body: content,
       })

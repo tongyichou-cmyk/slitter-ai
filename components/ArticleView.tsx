@@ -11,6 +11,8 @@ import Breadcrumb from './Breadcrumb'
 import CTA from './CTA'
 import AuthorBox from './AuthorBox'
 import FAQ from './FAQ'
+import KeyTakeaways from './KeyTakeaways'
+import { withTakeaways } from '@/lib/content/takeaways'
 import { ClearanceTable, BurrTable, Clearance, ClearanceRule, DataStatus, BurrLimit } from './SlittingData'
 
 export default async function ArticleView({ locale, page }: { locale: Locale; page: PageEntry }) {
@@ -30,6 +32,7 @@ export default async function ArticleView({ locale, page }: { locale: Locale; pa
     BurrLimit,
     ClearanceRule,
     Clearance,
+    KeyTakeaways: () => <KeyTakeaways heading={ta('keyTakeaways')} items={page.summary ?? []} />,
     table: (props: React.ComponentProps<'table'>) => (
       <div className="table-wrap"><table {...props} /></div>
     ),
@@ -54,7 +57,7 @@ export default async function ArticleView({ locale, page }: { locale: Locale; pa
 
         <div className="mt-6 article-body">
           <MDXRemote
-            source={page.body ?? ''}
+            source={page.summary?.length ? withTakeaways(page.body ?? '') : (page.body ?? '')}
             components={components}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] } }}
           />

@@ -5,7 +5,7 @@ description: >-
   and clearance setup, threading, production run, final inspection, quality
   parameters and common defects in metal strip production.
 publishedAt: '2026-04-15'
-updatedAt: '2026-11-09'
+updatedAt: '2026-12-01'
 keywords:
   - coil slitting process
   - slitting process guide
@@ -53,6 +53,12 @@ faqs:
       pairs, or anisotropy in the master coil. Prevention includes: uniform
       tension control across the recoiler, verifying knife alignment, and
       checking master coil for inherent camber before slitting.
+summary:
+  - 'A slitting line has five zones — feeding, leveling, slitting, scrap winding and finished-strip recoiling — and their tensions must work together.'
+  - 'Before loading, check the coil information and material certificate; when fitting knives and spacers onto the arbor, inspect each piece for edge condition, chipped corners and thickness accuracy, and confirm that every knife gap is within spec and consistent.'
+  - 'Thread at low speed, run a short low-speed check of burr and strip width, then accelerate steadily to production speed.'
+  - 'During production, check slit-width accuracy at intervals that suit the job and watch the burr trend; a steadily rising burr means the knives are nearing their regrind point or the line should be stopped to check the knife assembly.'
+  - 'Before shipping, check finished width accuracy and inspect edge and surface quality; each label should carry at least the grade and heat number, width and thickness, weight, work order and production date.'
 ---
 
 # Coil Slitting Process: Step-by-Step Technical Guide
@@ -65,11 +71,11 @@ The coil slitting process converts a wide master coil into multiple narrower sli
 
 A slitting line operates as a continuous flow process with five functional zones:
 
-1. **Uncoiling** — master coil is loaded and unwound at controlled tension
-2. **Straightening** — coil set is removed before the slitter head
+1. **Feeding** — master coil is loaded and unwound (uncoiled) at controlled tension
+2. **Leveling** — coil set is removed before the slitter head
 3. **Slitting** — circular knife pairs shear the material into multiple strips
-4. **Scrap handling** — edge trim is separated and removed
-5. **Recoiling** — individual slit strips are rewound under controlled tension
+4. **Scrap winding** — edge trim is separated and wound up
+5. **Finished-strip recoiling** — individual slit strips are rewound under controlled tension
 
 Each zone must be correctly set up and matched to the others. A tension mismatch between zones, for example, will cause strip camber, edge waviness, or recoil shape defects even when the slitter head setup is correct.
 
@@ -123,6 +129,8 @@ Assemble and verify the spacer set off-machine, before the coil is loaded:
 3. Measure each spacer with a calibrated micrometer and calculate the actual expected widths
 4. Record all measured widths on the tooling setup sheet
 5. Check accumulated tolerance — the worst-case width at the last strip position must be within specification
+6. When fitting knives and spacers onto the arbor, inspect each piece for edge condition and chipped corners, and confirm its thickness accuracy
+7. After assembly, confirm that every knife gap is within specification and consistent
 
 See [Arbor Spacer Complete Guide](/en/wiki/arbor-spacers) for spacer tolerances and stacking.
 
@@ -185,7 +193,7 @@ If burr height exceeds specification, stop and verify clearance setting before c
 
 ### Speed Ramping
 
-Accelerate to production speed in controlled ramp — typically 10–30 seconds to full speed. Rapid acceleration creates tension spikes in the loop that can cause strip flutter or edge damage at the slitter head.
+Accelerate steadily to production speed — typically 10–30 seconds to full speed. Rapid acceleration creates tension spikes in the loop that can cause strip flutter or edge damage at the slitter head.
 
 ### Tension Control
 
@@ -202,10 +210,10 @@ Excessive recoiler tension elongates the strip, causing width narrowing and pote
 
 ### In-Process Quality Monitoring
 
-Check strip width every 500–1,000 meters during a run:
+Check slit-width accuracy at intervals that suit the job, for example every 500–1,000 meters:
 - Measure 3–5 strips across the arbor at each check point
 - Flag any strip drifting beyond ±50% of the width tolerance — investigate for spacer migration or uneven clamping
-- Monitor burr height trend — increasing burr indicates knife wear approaching regrind threshold
+- Monitor burr height trend — increasing burr indicates knife wear approaching regrind threshold, or that the line should be stopped to check the knife assembly
 
 ---
 
@@ -219,16 +227,16 @@ For a full changeover procedure with timing targets for each phase, see the [Sli
 
 ## Step 7: Final Inspection and Documentation
 
-### Strip Width Audit
+### Finished Width Accuracy Check
 
 Select one coil per product width for measurement:
 - Cut a sample at least 200 mm long from the outer wrap
 - Measure each strip width at 5 locations along the sample
 - Calculate Cpk if SPC is in use
 
-### Final Edge Check
+### Edge and Surface Quality Inspection
 
-Measure burr height at 3 locations per strip and compare with the start-of-run measurements. The change shows the knife wear rate for this material.
+Measure burr height at 3 locations per strip and compare with the start-of-run measurements. The change shows the knife wear rate for this material. Also inspect the edges and surface visually for knife marks, scratches or dents.
 
 ### Coil Geometry
 
@@ -238,7 +246,7 @@ Record slit coil OD and weight against the work order and customer specification
 
 Each slit coil label should include at minimum:
 - Material grade and heat number
-- Slit width and thickness
+- Width and thickness
 - Coil weight, and length if required
 - Work order number and production date
 - Operator or line identification
