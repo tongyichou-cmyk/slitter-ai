@@ -1,336 +1,355 @@
 ---
-title: 'Slitting Machine Troubleshooting: Diagnosing and Fixing Common Problems'
+title: 'Slitting Defect Diagnosis Guide: Burrs, Edge Wave, Knife Marks and Strip Deformation'
 description: >-
-  Systematic troubleshooting guide for slitting machine problems: burrs, edge
-  curl, width variation, coil telescoping, strip breaks, and tension faults.
-  Root cause analysis and corrective actions.
+  Burrs, edge wave, knife marks or strip deformation on your slit coils? This
+  guide covers 12 common slitting defects, each with its symptoms, root cause
+  and fix, plus a systematic troubleshooting sequence to help engineers find
+  the problem quickly and get the line back to normal production.
 publishedAt: '2026-04-13'
-updatedAt: '2026-04-13'
+updatedAt: '2026-12-01'
 keywords:
   - slitting machine troubleshooting
+  - slitting defects
   - slitter burr problem
+  - slitting edge wave
   - slitting edge quality
   - strip width variation
+  - carbide knife chipping
   - slitting machine faults
 faqs:
-  - q: What causes burrs in slitting?
+  - q: What should I check first when slit strips have burrs?
     a: >-
-      Burrs in slitting are most commonly caused by knife clearance set too
-      large, dull or worn knives, or knife misalignment. Clearance too large is
-      the most frequent cause: the material tears rather than shears cleanly at
-      the cut point. Dull knives show progressive burr increase over the
-      production run. Misalignment (from worn spacers or arbor runout) creates
-      positional burr variation across the coil width.
-  - q: Why does my slit strip have width variation along the coil length?
+      First look at how the defect is distributed: (1) on every strip → check
+      the horizontal clearance setting; (2) only on certain strips → check the
+      clearance of the matching knife pairs; (3) repeating at intervals along
+      the coil → measure arbor runout. Do not change knives as a first reaction
+      — many burr problems come from the clearance setting, not the knives.
+  - q: Our carbide knives keep chipping. Is the knife quality poor?
     a: >-
-      Width variation along the coil length is usually caused by knife migration
-      — knives and spacers shifting axially during running due to insufficient
-      arbor clamping force or worn spacers. Check that clamping force meets
-      specification and measure spacer widths for wear. Thermal expansion of the
-      arbor during warmup can also cause 0.01-0.03 mm width drift until the line
-      reaches thermal equilibrium.
-  - q: How do I fix telescoping in slit coils?
+      In most cases it is not the knife but the installation. The most common
+      cause of carbide chipping is arbor runout above 0.003 mm. Measure arbor
+      runout first, then check spacer accuracy and the clearance setting, and
+      only then consider the knives themselves.
+  - q: Edge quality got worse after fitting new knives. Why?
     a: >-
-      Telescoping (offset layers in the wound coil) is primarily caused by: (1)
-      insufficient rewind tension — strips accumulate slack and wind loose; (2)
-      no tension taper — constant tension as coil diameter grows causes tight
-      inner wraps; (3) strip camber — a curved strip tracks to one side during
-      winding. Check strip for camber by laying on a flat surface. Set tension
-      taper at 20-30% reduction from core to final diameter.
-  - q: What should I check when slit strips break during running?
-    a: >-
-      Start with rewind tension — excessive tension is the most common cause.
-      Then inspect edge quality: poor edges with burrs, micro-cracks, or notches
-      (from chipped knives) act as stress concentrators. A chipped knife
-      creates notches at regular intervals equal to the knife circumference;
-      inspect edge under magnification.
-  - q: How often should slitter knives be replaced or reground?
-    a: >-
-      Replacement interval depends on material, speed, and acceptable edge
-      quality. Monitor burr height as the primary indicator: when burr height
-      exceeds your specification limit, regrind or replace. Track your own line
-      data and set a regrind limit based on when burr exceeds spec.
-  - q: What is the correct knife clearance for stainless steel slitting?
-    a: >-
-      For austenitic stainless (304/316), the reference starting clearance is
-      {{clearance:stainless-steel:1.0}} of material thickness for 0.3–1.5 mm and
-      {{clearance:stainless-steel:2.0}} for 1.5–4.0 mm. Martensitic grades
-      (420/440) are not in the data table; confirm them by test slitting.
-      Clearance too low on stainless causes edge curl and accelerated knife
-      wear. Clearance too high leaves excessive burr. Start at the middle of the
-      range and adjust based on edge inspection. D2 (SKD-11) is sufficient for
-      normal volumes; use high-speed steel or carbide for volume production.
+      The most common cause is that the new knives have a larger OD than the
+      old ones, which increases the actual overlap and changes the effective
+      clearance. After a knife change, re-check and reset the horizontal
+      clearance instead of reusing the old setting. Also confirm that the new
+      and old knives have matching ODs (within ±0.002 mm).
 ---
 
-# Slitting Machine Troubleshooting: Diagnosing and Fixing Common Problems
+# Slitting Defect Diagnosis Guide: Burrs, Edge Wave, Knife Marks and Strip Deformation
 
-When a slitting line produces out-of-spec strip, the root cause can lie in the tooling, the material, the machine, or the process parameters—or in a combination of all four. Systematic diagnosis avoids the most common response to slitting problems: changing one variable without verifying the root cause, then being unable to reproduce the fix when the problem recurs. This guide provides a structured diagnostic framework and specific corrective actions for the problems most frequently encountered in industrial slitting operations.
+Stopping a slitting line is expensive, and most slitting defects have a clear root cause. The difficulty is that the same symptom, such as a burr, can come from five different root causes, each with a completely different fix.
+
+This guide gives a systematic framework for diagnosing slitting defects. For each defect type it describes the symptoms, the root cause and how to fix it at the source. **Getting the diagnosis right matters more than changing knives straight away.**
 
 ---
 
-## Before You Start: Diagnostic Protocol
+## Basic Diagnostic Principles
 
-Every troubleshooting session should follow the same discipline:
+Before diagnosing a specific defect, set up the right troubleshooting logic:
 
-1. **Define the defect precisely.** "Bad edge" is not a problem definition. "Burr height exceeds 0.05 mm on the drive-side of strips 3 and 7" is a problem definition.
-2. **Determine when it started.** Did it appear at line startup, after a coil change, after a knife change, or gradually over time?
-3. **Identify what changed.** Material supplier, material thickness, coil width, line speed, knife set, spacer set, operator.
-4. **Change one variable at a time.** Multiple simultaneous adjustments make it impossible to determine which change resolved the problem.
-5. **Document findings.** Record the defect, the variable changed, and the result. This builds the institutional knowledge that prevents recurrence.
-
----
-
-## Problem 1: Burrs on Slit Edge
-
-### Symptoms
-Raised metal along one or both edges of the slit strip. May be detectable visually, by touch, or only by gauge measurement. Burrs may be consistent across the coil or localized to specific strip positions.
-
-### Root Causes and Corrective Actions
-
-**Knife clearance too large**
-The most common cause. With excessive clearance, the material fractures rather than shears cleanly, leaving a burr on the lower face of the strip.
-
-*Corrective action:* Reduce clearance by 1–2% of material thickness and re-run test strip. {/* lint-ok: adjustment step, not a recommended value */} Check the starting values in the [clearance data table](/en/data/slitting-clearance).
-
-**Dull knives**
-Worn knives lose cutting sharpness and begin to tear material rather than shear it. Burr increases gradually over a production run as knives wear.
-
-*Corrective action:* Replace or regrind knife set. Compare burr height at start vs. end of production run — progressive increase confirms knife wear as the cause.
-
-**Knife misalignment (horizontal)**
-If upper and lower knife pairs are not co-planar (the upper knife face does not align directly with the lower knife face), effective clearance varies across the knife face width, creating inconsistent burrs.
-
-*Corrective action:* Verify spacer stack. Check for worn or out-of-tolerance spacers at the affected knife positions. Measure spacer widths with a micrometer and compare upper vs. lower stack.
-
-**Knife misalignment (radial — runout)**
-Arbor runout causes the knife cutting circle to wobble. The knife alternately engages more and less deeply per revolution, creating a cyclical burr pattern.
-
-*Corrective action:* Measure arbor runout with a dial indicator. Maximum acceptable runout: 0.003 mm. If runout exceeds limit, inspect for arbor damage, loose arbor bearings, or damaged knife/spacer faces.
-
-**Knife overlap insufficient**
-If knives do not engage sufficiently (inadequate vertical penetration), the material is stretched and torn at the cut point rather than sheared.
-
-*Corrective action:* Increase knife overlap by 0.2–0.5 mm. Check that upper and lower arbors are at the correct vertical relationship.
-
-**Hard inclusions in material**
-Occasional micro-bursts of burr at random positions can indicate hard inclusions in the material (carbides, scale) that momentarily shock the cutting edge.
-
-*Corrective action:* Examine coil at the corresponding length position. Inspect for surface scale or material grade irregularity. Consider upgrading to carbide knives if the material consistently contains inclusions.
+1. **Check machine accuracy first, then the tooling, and adjust process parameters last.** New knives will not fix excessive machine runout.
+2. **Look at how the defect is distributed.** On every strip? Only on certain strips? Repeating at intervals along the coil? Each pattern points to a different root cause.
+3. **Change one variable at a time.** If you adjust clearance and overlap together, you will not know which change helped.
+4. **Record baseline data.** Right after fitting new knives, record spindle current, strip width and burr height as the baseline for judging wear later.
 
 ---
 
-## Problem 2: Edge Curl
-
-### Symptoms
-Strip edges curl upward (away from the recoiler) or downward (toward the recoiler) after slitting. Curl may be symmetric on both edges of a strip or asymmetric.
-
-### Root Causes and Corrective Actions
-
-**Knife clearance too small**
-Insufficient clearance compresses the material at the cut point, introducing residual stress that causes the edge to curl as it leaves the cut zone.
-
-*Corrective action:* Increase clearance by 1–2% of material thickness. Re-run test strip and measure curl height. {/* lint-ok: adjustment step, not a recommended value */}
-
-**Knife overlap excessive**
-Too much vertical engagement creates a wiping action on the edge that rolls the strip material.
-
-*Corrective action:* Reduce knife overlap by 0.2–0.5 mm increments.
-
-**Asymmetric residual stress in master coil**
-Some master coils have residual stress distributions from the rolling mill that cause all slit strips to curl in the same direction regardless of cutting parameters.
-
-*Corrective action:* Run a test with the leveler/straightener engaged at higher correction force. If curl reduces, the material is the primary cause. Report to material supplier.
-
-**Upper vs. lower knife speed differential**
-If the upper and lower arbors are not synchronized precisely in speed, one knife applies more drag than the other, creating a consistent edge curl.
-
-*Corrective action:* Verify arbor drive synchronization. Check for worn drive belts or gear backlash.
+## Diagnosing 12 Common Defects
 
 ---
 
-## Problem 3: Strip Width Variation
+### Defect 1: Full, Continuous Burr on Every Strip
 
-### Symptoms
-Strips measure within tolerance at the cut point but vary in width along the length of the coil, or strips are consistently off-width compared to the target.
+**Symptoms:**
+- Even burr height, continuous along the cutting direction
+- Smooth burr root, curled over
+- Too large a fracture zone on the cut face
 
-### Root Causes and Corrective Actions
+**Root cause: horizontal clearance too large**
 
-**Loose or worn spacers**
-Spacers that are worn thinner than nominal allow knife pairs to shift axially during running, changing strip width as the run progresses.
+**How to confirm:** Measure the spacers in use, work out the actual horizontal clearance and compare it with the recommended value for the material (see the [clearance guide](/en/wiki/slitting-clearance)).
 
-*Corrective action:* Measure all spacers in the affected positions. Replace any spacer worn more than 0.005 mm from nominal. After replacement, torque arbor nut to spec to prevent knife migration.
-
-**Spacer stack calculation error**
-If the nominal spacer stack does not sum to the correct target width, all strips will be consistently offset.
-
-*Corrective action:* Calculate expected strip widths from measured spacer dimensions (not nominal). Build a tolerance stack analysis before mounting the tooling set.
-
-**Knife migration under load**
-If the arbor clamping force is insufficient, knives and spacers can shift axially under cutting loads. Migration is progressive — width drift increases over the run.
-
-*Corrective action:* Increase arbor clamping force to specification. Check hydraulic nut pressure if hydraulic clamping is used. Inspect nut threads for wear.
-
-**Material width variation**
-If the master coil has variable width (common in older or lower-grade coils), strip widths vary proportionally.
-
-*Corrective action:* Measure master coil width at intervals. Confirm whether width variation in strips tracks master coil width variation.
-
-**Thermal expansion**
-On long production runs, arbor temperature rises, causing thermal expansion that shifts knife positions. Effect is typically 0.01–0.03 mm total over a full warm-up cycle.
-
-*Corrective action:* Allow the line to reach thermal equilibrium before measuring critical-tolerance production. Use temperature-compensated spacers for ultra-precision applications.
+**Fix:**
+1. Reduce the horizontal clearance to the recommended value
+2. If the spacers are worn, replace them and reset
 
 ---
 
-## Problem 4: Coil Telescoping and Winding Defects
+### Defect 2: Broken, Hair-Like Burr on Every Strip
 
-### Symptoms
-Wound slit coils have offset layers ("telescoping"), loose outer wraps, tight inner wraps causing core crushing, or alternating tight/loose layers ("bananas").
+**Symptoms:**
+- Discontinuous burr: short hairs, whiskers or fragments
+- Bright band on the cut face (secondary shear marks)
+- Spindle current may be high
 
-### Root Causes and Corrective Actions
+**Root cause: horizontal clearance too small, or heavily worn knives**
 
-**Insufficient rewind tension**
-Low rewind tension allows strips to accumulate slack between the slitter head and the recoiler, causing loose, irregular winding.
+**How to confirm:**
+1. Check the horizontal clearance setting first; if it is correct, inspect the knives for wear
+2. Examine the cutting edge under a magnifier for an obvious wear land or chips
 
-*Corrective action:* Increase rewind tension to the appropriate value for material and gauge. General reference: light-gauge steel 0.3–0.8 N/mm² of cross-section. Apply 20–30% tension taper (decreasing tension as coil OD grows) to prevent core crushing while maintaining outer-wrap tightness.
-
-**Tension taper not set**
-Constant tension as coil diameter increases creates progressively higher wrapping force on inner layers.
-
-*Corrective action:* Enable and configure tension taper. Set taper at 20–30% reduction from core to final OD.
-
-**Strip camber**
-Strip that has a consistent arc (camber) winds into coils with offset layers because the strip continuously tracks toward one side of the winding core.
-
-*Corrective action:* Inspect strip for camber by laying a slit strip on a flat surface. Camber above 1 mm per meter typically causes visible telescoping. Root cause is usually uneven knife wear or asymmetric material stress. Replace worn knives; check that left and right knife pairs are cutting at equal depths.
-
-**Entry tension too low**
-Insufficient unwind tension allows the master coil to unwind in surges, creating tension fluctuations that propagate to the recoiler.
-
-*Corrective action:* Increase unwind (entry) tension. The ratio of rewind to unwind tension determines the strip elongation between the uncoiler and recoiler — keep this consistent and within material elastic limits.
-
-**Misaligned winding mandrel**
-If the recoiler mandrel is not perfectly aligned with the strip path, strips track to one side, telescoping the coil.
-
-*Corrective action:* Check recoiler alignment with a laser level or dial gauge. Adjust as required.
+**Fix:**
+- Clearance too small: increase the horizontal clearance
+- Knives worn: schedule a regrind and reset the clearance
 
 ---
 
-## Problem 5: Strip Breaks
+### Defect 3: Different Burr on Odd and Even Strips
 
-### Symptoms
-The slit strip breaks during running, requiring line stop, thread-up, and restart. Breaks may occur consistently at the same strip position or randomly across different strips.
+**Symptoms:**
+- Strips 1, 3, 5… have a large burr while strips 2, 4, 6… are normal (or the other way round)
+- Or a few particular strips consistently have a larger burr while the rest are normal
 
-### Root Causes and Corrective Actions
+**Root cause: the arbor reference position has shifted, or the upper and lower arbors are not parallel**
 
-**Rewind tension too high**
-Excessive rewind tension places the strip in tension beyond its yield strength, particularly on thin or narrow strips.
+**How to confirm:**
+1. Measure the clearance at the first knife (the first-cut reference)
+2. Check that the upper and lower arbors are parallel
 
-*Corrective action:* Reduce rewind tension to material limits. For thin strips (below 0.5 mm), tension should be well below 50% of ultimate tensile strength.
-
-**Edge crack propagation**
-Poor edge quality (excessive burr, edge work hardening from incorrect clearance) creates micro-cracks that propagate under rewind tension, causing breaks.
-
-*Corrective action:* Inspect edge quality before attributing breaks to tension. Correct the edge quality problem first, then verify whether breaks persist.
-
-**Notched edge from knife chipping**
-A chipped knife creates a notch in the slit edge at every revolution of the knife. Under rewind tension, notches act as stress concentrators and initiate breaks.
-
-*Corrective action:* Inspect strip edge under magnification for regular-interval notches. Replace knife set if chipping is found.
+**Fix:**
+1. Re-establish the first-cut reference on the arbor and reset the clearance of every knife pair
+2. If arbor parallelism is out of tolerance, the machine needs adjustment
 
 ---
 
-## Problem 6: Noise and Vibration
+### Defect 4: Different Burr on the Two Edges of the Same Strip
 
-### Symptoms
-Unusual noise during cutting: hammering, chatter, squealing. Vibration visible in the strip between the slitter head and recoiler.
+**Symptoms:**
+- Large burr on the left edge, small on the right (or the other way round)
+- The pattern repeats on every strip, though the side may differ between strips
 
-### Root Causes and Corrective Actions
+**Root cause: the clearance of particular knife pairs is not symmetrical left to right, or the knife sides are worn unevenly**
 
-**Incorrect clearance (too tight)**
-Very low clearance causes a compressive "squeal" as material is forced through the cut zone.
+**How to confirm:**
+1. Find the knife pair that matches the problem strip
+2. Measure whether the clearance on both sides of that pair is the same
 
-*Corrective action:* Verify clearance setting against material specification. Increase if below recommended minimum.
-
-**Arbor bearing wear**
-Worn bearings allow the arbor to oscillate, creating a rhythmic hammering sound.
-
-*Corrective action:* Check arbor bearing condition. Grease or replace as required. Bearing wear accelerates on dirty or poorly lubricated lines.
-
-**Strip flutter (high speed)**
-At speeds above 300 m/min, unsupported strip between the slitter head and tension bridge can flutter, creating an oscillating noise and visible vibration.
-
-*Corrective action:* Reduce strip unsupported length. Add guide rollers or air-jet strip support. Verify that strip tension is sufficient to suppress flutter at running speed.
+**Fix:**
+- Readjust the spacers of that knife pair so the clearance is symmetrical on both sides
+- If the knife sides are worn unevenly, regrind to restore symmetry
 
 ---
 
-## Diagnostic Summary Table
+### Defect 5: Burr That Varies at Regular Intervals Along the Coil
 
-| Defect | First Check | Second Check | Third Check |
-|--------|------------|--------------|-------------|
-| Burrs | Knife clearance | Knife sharpness | Spacer alignment |
-| Edge curl | Knife clearance | Overlap setting | Material stress |
-| Width variation | Spacer wear | Clamping force | Stack calculation |
-| Telescoping | Rewind tension | Tension taper | Strip camber |
-| Strip breaks | Rewind tension | Edge quality | Knife chipping |
-| Noise / vibration | Clearance | Bearing condition | Strip flutter |
+**Symptoms:**
+- Burr is normal at the start of the cut
+- At a fixed interval (for example every revolution or half revolution), burr height rises sharply and then returns to normal
+
+**Root cause: eccentric arbor or knife (excessive runout)**
+
+**How to confirm:**
+Measure the radial runout (TIR) of the knives with a dial indicator:
+- Recommended knife runout after assembly: TIR ≤ 0.005 mm
+- Runout of the arbor itself: ≤ 0.003 mm
+
+Above these values, reinstall or change the knives.
+
+**Fix:**
+1. Reinstall the knives (check that the bore is free of debris and the arbor is clean)
+2. If runout is still out of tolerance after reinstalling, find out whether the knife bore or the arbor is worn
 
 ---
 
-## Preventive Maintenance Schedule
+### Defect 6: Burr That Grows Through the Coil
 
-Reactive troubleshooting is more expensive than systematic prevention. A minimum PM program for slitting lines:
+**Symptoms:**
+- Burr is within spec at the start and gradually grows through the middle and end of the coil
+- The same pattern repeats from coil to coil
 
-**Daily:**
-- Visual inspection of knife condition at line startup
-- Check cutting edge for visible chips or excessive wear
-- Verify tension settings against setup sheet
+**Root cause: normal knife wear, with the effective clearance growing over time**
 
-**Weekly:**
-- Measure burr height on a sample of slit strips
-- Inspect arbor clamping hardware for looseness
-- Clean knife arbor and spacer faces of accumulated fines
+**How to confirm:** This is the normal wear pattern; no special check is needed.
 
-**Monthly:**
-- Full knife set measurement (width, diameter, runout)
-- Spacer set measurement (width, ID, face flatness)
-- Arbor bearing lubrication per manufacturer schedule
-- Verify arbor runout with dial indicator
+**Fix:**
+- Record the regrind trigger mileage for the current knives
+- Set up a proactive regrind cycle and regrind before the burr reaches the trigger value
 
-**Annually:**
-- Full tooling set inspection and documentation
-- Arbor bearing replacement if operating hours exceed manufacturer recommendation
-- Review strip width logs for drift trends that indicate spacer or knife wear
+---
+
+### Defect 7: Edge Wave on the Strip
+
+**Symptoms:**
+- The strip edge is wavy rather than straight
+- Usually more visible after rewinding (the waves show once compressed)
+
+**Possible causes (several):**
+
+| Cause | How to confirm |
+|-------|----------------|
+| Uneven rewind tension | Check the tension setting of each strip |
+| Residual stress in the material | Check whether the master coil has uneven stress across its width |
+| Too little overlap | Check the overlap setting |
+| Excessive arbor runout | Measure TIR |
+
+**Fix (by cause):**
+- Uneven tension: adjust the individual tension of each strip
+- Material: increase the straightener setting
+- Too little overlap: increase the overlap slightly
+
+---
+
+### Defect 8: Longitudinal Knife Marks (Scratch Lines) on the Strip
+
+**Symptoms:**
+- Continuous scratches on the strip surface, parallel to the cutting direction
+- The scratches are in a fixed position, not at the cut edge
+
+**Root cause: debris (metal fines) in the knife set, or a damaged spacer face**
+
+**How to confirm:**
+1. Stop the line and inspect the knife set carefully for loose metal fragments or debris
+2. Check the spacer faces for chips or burrs
+
+**Fix:**
+1. Remove debris from the knife set
+2. Replace damaged spacers
+3. Make sure no fines have built up in the tooling area
+
+---
+
+### Defect 9: Strip Width Out of Tolerance
+
+**Symptoms:**
+- Finished strips are consistently too wide or too narrow
+- Or the width difference between strips exceeds the tolerance
+
+**Possible causes:**
+
+| Symptom | Possible cause |
+|---------|----------------|
+| All strips consistently too wide | Cumulative spacer size error, total width too large |
+| All strips consistently too narrow | Cumulative spacer size error, total width too small |
+| One strip too wide and another correspondingly too narrow | Wrong spacer thickness at one position |
+| Width of one strip varies along its length | Knife position drifting during cutting (insufficient clamping force) |
+
+**Fix:**
+- Measure the actual thickness of every spacer, then recalculate and confirm the cumulative size
+- If knife position is drifting: check that the hydraulic nut clamping force is sufficient
+
+---
+
+### Defect 10: Strip Wrapping Around the Arbor
+
+**Symptoms:**
+- After cutting, the strip does not leave the knife face cleanly and wraps around the upper or lower arbor
+- Triggers an emergency stop or damages the arbor
+
+**Possible causes:**
+- Stripper rings worn too far, not enough extension
+- Stripper ring Shore A hardness too low (flaring at high speed)
+- Static on thin material (needs static elimination)
+- Sticky material (soft aluminum, pure copper) that needs coated knives
+
+**Fix:**
+- Replace the stripper rings and confirm extension and hardness are to specification
+- For very thin material or high-speed lines, consider adding static elimination bars
+
+---
+
+### Defect 11: Carbide Knife Chipping During Cutting
+
+**Symptoms:**
+- A sudden local jump in burr during cutting, or notches on the strip edge
+- After stopping, one knife has an obvious chip
+
+**Root cause (almost always installation, not the knife itself):**
+
+| Cause | Likelihood |
+|-------|------------|
+| Arbor runout above 0.003 mm | Highest |
+| Spacer tolerance too loose, knife pairs misaligned | High |
+| Clearance set too small, cutting edge under excessive compression | High |
+| Hard spots in the material striking the brittle knife | Medium |
+| Hidden crack in the knife itself (rare) | Low |
+
+**Fix:**
+1. Stop immediately and replace the chipped knife
+2. Re-measure arbor runout
+3. Check spacer accuracy and the clearance setting
+
+---
+
+### Defect 12: Strip Width Drifting Along the Coil (Gradually Wider or Narrower)
+
+**Symptoms:**
+- Strip width drifts slowly during cutting rather than jumping suddenly
+
+**Root cause: knives shifting during cutting because of thermal expansion or insufficient clamping force**
+
+**How to confirm:**
+1. After stopping, measure the knife positions to see whether they have moved
+2. Check the clamping force of the hydraulic nut or arbor nut
+
+**Fix:**
+- Confirm the clamping force meets the specified value
+- For thermal expansion: warm up the machine for 10–15 minutes before cutting so it reaches thermal equilibrium
+
+---
+
+## Troubleshooting Flowchart
+
+```
+Look at how the defect is distributed
+    │
+    ├─ On every strip → clearance setting / overall knife wear
+    │
+    ├─ On certain strips → specific knife pairs
+    │
+    ├─ Repeating along the coil → arbor or knife runout
+    │
+    ├─ Growing along the coil → wear / thermal expansion / insufficient clamping
+    │
+    └─ Random → material / debris
+
+→ Check machine accuracy (runout, parallelism)
+→ Check tooling condition (wear, chips, OD tolerance)
+→ Check process parameters (clearance, overlap, clamping force)
+→ Change one variable at a time and confirm with a trial cut
+```
+
+---
+
+## Defect Records and Trend Analysis
+
+Keep a defect record for every shift and track:
+- Burr height (sampled every 500 m)
+- Strip width (sampled every 500 m)
+- Spindle current
+- Knife changes and regrinds
+
+Analyzing the trends regularly lets you:
+1. Predict knife life and schedule regrinds in advance
+2. Spot abnormal material batches (variation in material hardness)
+3. Compare the real service life of different knife brands or batches
 
 ---
 
 ## Related Products
 
-TOA DR Enterprise supplies precision tooling and replacement components:
+TOA DR Enterprise supplies precision slitting tooling and replacement components:
 
-- [Slitter knives — D2 (SKD-11) tool steel, high-speed steel and tungsten carbide](https://www.slitterline.com/en-US/p1105-slitter-rotary-knives-slitter-blade)
-- [Precision arbor spacers — up to ±0.001 mm thickness tolerance](https://www.slitterline.com/en-US/p1107-knife-spacer-spacer-liner)
-- [Complete slitting machine systems](https://www.slitterline.com/en-US/product-list-1-) — light to heavy gauge
+- [Slitter knives](https://www.slitterline.com/en-US/p1105-slitter-rotary-knives-slitter-blade) — D2 (SKD-11) tool steel, high-speed steel and tungsten carbide
+- [Precision arbor spacers](https://www.slitterline.com/en-US/p1107-knife-spacer-spacer-liner) — thickness tolerance up to ±0.001 mm
+- [Precision slitting machines](https://www.slitterline.com/en-US/product-list-1-)
 
 ---
 
 ## FAQ
 
-**Q: What causes burrs in slitting?**
-Most commonly: knife clearance too large, dull knives, or knife misalignment. Clearance too large is the most frequent cause — material tears rather than shears cleanly. Dull knives show progressive burr increase over the run.
+**Q: What should I check first when slit strips have burrs?**
+Look at the distribution first: on every strip → check the clearance setting; on certain strips → check the matching knife pairs; repeating at intervals → measure runout. Many burr problems are clearance problems, not knife problems.
 
-**Q: Why does my slit strip have width variation?**
-Usually knife migration — knives shifting axially under load due to insufficient clamping force or worn spacers. Also check for thermal expansion drift during warmup.
+**Q: Our carbide knives keep chipping. Is the knife quality poor?**
+Almost never. Measure arbor runout first (it should be ≤ 0.003 mm), then check spacer accuracy and the clearance setting.
 
-**Q: How do I fix coil telescoping?**
-Check rewind tension (insufficient = loose winding), set tension taper at 20–30%, and inspect strips for camber by laying on a flat surface.
-
-**Q: What should I check when strips break during running?**
-Start with rewind tension. Then inspect edge quality for micro-cracks or notches from chipped knives.
-
-**Q: How often should slitter knives be replaced?**
-Track burr height — regrind or replace when it exceeds your specification limit, and set the interval from your own line data.
+**Q: Edge quality got worse after fitting new knives. Why?**
+A different knife OD changes both the overlap and the effective clearance. After a knife change, always re-check and reset the clearance.
 
 ---
 
-*See also: [Slitter Knife Material Comparison](/en/wiki/slitter-knife-materials) · [Arbor Spacer Complete Guide](/en/wiki/arbor-spacers) · [Coil Slitting Process Guide](/en/wiki/slitting-process)*
+*See also: [Slitting Clearance Explained](/en/wiki/slitting-clearance) · [Slitter Knife Complete Guide](/en/wiki/slitter-knife) · [Slitter Tooling Installation](/en/wiki/tooling-installation) · [Arbor Spacer Complete Guide](/en/wiki/arbor-spacers)*
