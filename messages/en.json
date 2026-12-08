@@ -152,7 +152,18 @@
     "ctaHeading": "Need help with a specific setup?",
     "ctaSubheading": "Tell us the material, thickness and edge quality you need.",
     "placeholderInch": "e.g. 0.047",
-    "unit": "Unit"
+    "unit": "Unit",
+    "customPct": "Custom clearance (% of thickness, optional)",
+    "customPlaceholder": "e.g. 8; leave blank to use the data table",
+    "errorPct": "Enter a custom clearance greater than 0% and no more than 50%.",
+    "pctCustom": "{pct}% of material thickness (your value)",
+    "pctReference": "{pct}% of material thickness (reference value)",
+    "tableRange": "Data table recommends {min}–{max}% of thickness, which is {mmMin}–{mmMax} {unit}.",
+    "checkWithin": "Your value is within the data table range.",
+    "checkBelow": "Your value is below the data table range. Too small a clearance forces secondary shearing, giving fragmented burr and faster knife wear.",
+    "checkAbove": "Your value is above the data table range. Too large a clearance stretches and tears the material, giving a full, continuous burr.",
+    "noDataCustom": "The data table has no value for this thickness, so the result uses your percentage. The table covers {min}–{max} {unit} for this material.",
+    "noDataReference": "The data table has no value for this thickness, so {pct}% is shown as a reference. You can enter your own percentage above. The table covers {min}–{max} {unit} for this material."
   },
   "materials": {
     "mild-steel": "Mild steel (cold rolled)",

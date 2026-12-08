@@ -3,7 +3,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { MATERIALS, clearanceRows, type MaterialKey } from '@/data/slitting'
-import { calculateClearance, type ClearanceResult } from '@/lib/calculator'
+import {
+  calculateClearance, parseCustomPct, clearanceAtPct, checkPct, DEFAULT_REFERENCE_PCT, type ClearanceResult,
+} from '@/lib/calculator'
+
+type Outcome = {
+  thicknessMm: number
+  // 表內且沒自訂時為 null；否則是自訂值或 10% 參考值
+  pct: number | null
+  kind: 'table' | 'custom' | 'reference'
+  range: ClearanceResult | null
+  dataSpan: [number, number]
+}
 import { toMm, formatLength, type LengthUnit } from '@/lib/units'
 
 export default function Calculator() {
@@ -12,7 +23,8 @@ export default function Calculator() {
   const locale = useLocale()
   const [material, setMaterial] = useState<MaterialKey | ''>('')
   const [thickness, setThickness] = useState('')
-  const [result, setResult] = useState<ClearanceResult | null>(null)
+  const [customPct, setCustomPct] = useState('')
+  const [result, setResult] = useState<Outcome | null>(null)
   const [error, setError] = useState('')
   const [unit, setUnit] = useState<LengthUnit>('mm')
   const [converted, setConverted] = useState<{ text: string; mm: number } | null>(null)
@@ -38,15 +50,15 @@ export default function Calculator() {
     const value = parseFloat(thickness)
     if (!Number.isFinite(value) || value <= 0) return setError(t('errorInvalid'))
     const mm = converted && converted.text === thickness ? converted.mm : toMm(value, unit)
-    const res = calculateClearance(material, mm)
-    if (!res) {
-      const rows = clearanceRows(material)
-      const min = Math.min(...rows.map(r => r.thicknessMm[0]))
-      const max = Math.max(...rows.map(r => r.thicknessMm[1]))
-      return setError(t('outOfRange', { min: formatLength(min, unit), max: formatLength(max, unit), unit: unitLabel }))
-    }
+    const custom = parseCustomPct(customPct)
+    if (custom === 'invalid') return setError(t('errorPct'))
+    const range = calculateClearance(material, mm)
+    const rows = clearanceRows(material)
+    const dataSpan: [number, number] = [Math.min(...rows.map(r => r.thicknessMm[0])), Math.max(...rows.map(r => r.thicknessMm[1]))]
+    const kind = custom !== null ? 'custom' : range ? 'table' : 'reference'
+    const pct = custom ?? (range ? null : DEFAULT_REFERENCE_PCT)
     setError('')
-    setResult(res)
+    setResult({ thicknessMm: mm, pct, kind, range, dataSpan })
   }
 
   const disabled = !material || !thickness
@@ -102,6 +114,21 @@ export default function Calculator() {
           />
         </div>
 
+        <div>
+          <label htmlFor="calc-pct" style={labelStyle}>{t('customPct')}</label>
+          <input
+            id="calc-pct"
+            type="number"
+            step="0.5"
+            min="0.1"
+            max="50"
+            value={customPct}
+            onChange={e => { setCustomPct(e.target.value); setResult(null); setError('') }}
+            placeholder={t('customPlaceholder')}
+            style={inputStyle}
+          />
+        </div>
+
         {error && <p role="alert" style={{ fontSize: '13px', color: '#B91C1C', margin: 0 }}>{error}</p>}
 
         <button
@@ -118,25 +145,45 @@ export default function Calculator() {
         </button>
       </div>
 
-      {result && (
-        <div style={{ marginTop: '24px', padding: '20px', background: '#F0F7F0', border: '1px solid #86C67A', borderRadius: '8px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: '#2D6A27', textTransform: 'uppercase', letterSpacing: '0.08em', margin: 0 }}>
-            {t('result')}
-          </p>
-          <p style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: '32px', fontWeight: 700, color: '#1A4A1A', margin: '6px 0 0' }}>
-            {formatLength(result.mmMin, unit)} – {formatLength(result.mmMax, unit)} <span style={{ fontSize: '18px' }}>{unitLabel}</span>
-          </p>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#4A7A44', margin: '4px 0 0' }}>
-            {t('pctOfThickness', { min: result.pctMin, max: result.pctMax })}
-            {unit === 'in' && ` · ${formatLength(result.mmMin, 'mm')} – ${formatLength(result.mmMax, 'mm')} mm`}
-          </p>
-          <p style={{ fontSize: '13px', color: '#2D4A2D', marginTop: '12px', lineHeight: 1.6 }}>
-            {t('basis', { min: result.thicknessRangeMm[0], max: result.thicknessRangeMm[1] })}{' '}
-            <Link href={`/${locale}/data/slitting-clearance`} style={{ textDecoration: 'underline' }}>{t('seeData')}</Link>
-          </p>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#6A8A64', marginTop: '12px' }}>{t('disclaimer')}</p>
-        </div>
-      )}
+      {result && (() => {
+        const { range, pct, kind, thicknessMm, dataSpan } = result
+        const isTable = kind === 'table' && range
+        const mmMin = isTable ? range.mmMin : clearanceAtPct(thicknessMm, pct!)
+        const mmMax = isTable ? range.mmMax : mmMin
+        const green = kind !== 'reference'
+        const fmt = (v: number) => formatLength(v, unit)
+        const span = { min: fmt(dataSpan[0]), max: fmt(dataSpan[1]), unit: unitLabel }
+        const check = kind === 'custom' && range ? checkPct(pct!, range) : null
+        return (
+          <div style={{ marginTop: '24px', padding: '20px', background: green ? '#F0F7F0' : '#FFF8E6', border: `1px solid ${green ? '#86C67A' : '#E0B84A'}`, borderRadius: '8px' }}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: '#2D6A27', textTransform: 'uppercase', letterSpacing: '0.08em', margin: 0 }}>
+              {t('result')}
+            </p>
+            <p style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: '32px', fontWeight: 700, color: '#1A4A1A', margin: '6px 0 0' }}>
+              {isTable ? `${fmt(mmMin)} – ${fmt(mmMax)}` : fmt(mmMin)} <span style={{ fontSize: '18px' }}>{unitLabel}</span>
+            </p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#4A7A44', margin: '4px 0 0' }}>
+              {isTable
+                ? t('pctOfThickness', { min: range.pctMin, max: range.pctMax })
+                : t(kind === 'custom' ? 'pctCustom' : 'pctReference', { pct: pct! })}
+              {unit === 'in' && ` · ${isTable ? `${formatLength(mmMin, 'mm')} – ${formatLength(mmMax, 'mm')}` : formatLength(mmMin, 'mm')} mm`}
+            </p>
+            {kind === 'custom' && range && (
+              <p style={{ fontSize: '13px', color: '#2D4A2D', marginTop: '12px', lineHeight: 1.6 }}>
+                {t('tableRange', { min: range.pctMin, max: range.pctMax, mmMin: fmt(range.mmMin), mmMax: fmt(range.mmMax), unit: unitLabel })}{' '}
+                <strong>{t(check === 'within' ? 'checkWithin' : check === 'below' ? 'checkBelow' : 'checkAbove')}</strong>
+              </p>
+            )}
+            <p style={{ fontSize: '13px', color: '#2D4A2D', marginTop: '12px', lineHeight: 1.6 }}>
+              {range
+                ? t('basis', { min: range.thicknessRangeMm[0], max: range.thicknessRangeMm[1] })
+                : t(kind === 'custom' ? 'noDataCustom' : 'noDataReference', { pct: pct!, ...span })}{' '}
+              <Link href={`/${locale}/data/slitting-clearance`} style={{ textDecoration: 'underline' }}>{t('seeData')}</Link>
+            </p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#6A8A64', marginTop: '12px' }}>{t('disclaimer')}</p>
+          </div>
+        )
+      })()}
     </div>
   )
 }

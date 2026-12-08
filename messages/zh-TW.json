@@ -152,7 +152,18 @@
     "ctaHeading": "需要針對特定設定的建議嗎？",
     "ctaSubheading": "告訴我們材料、厚度與需要的切口品質。",
     "placeholderInch": "例如 0.047",
-    "unit": "單位"
+    "unit": "單位",
+    "customPct": "自訂間隙（材料厚度的 %，可不填）",
+    "customPlaceholder": "例如 8；不填則用數據表建議",
+    "errorPct": "自訂間隙請輸入大於 0、不超過 50 的 %。",
+    "pctCustom": "材料厚度的 {pct}%（你輸入的數值）",
+    "pctReference": "材料厚度的 {pct}%（參考值）",
+    "tableRange": "數據表建議：材料厚度的 {min}–{max}%，也就是 {mmMin}–{mmMax} {unit}。",
+    "checkWithin": "你輸入的 % 在數據表建議範圍內。",
+    "checkBelow": "你輸入的 % 比數據表建議小。間隙太小，材料會被迫二次剪切，產生破碎毛邊並加速刀具磨耗。",
+    "checkAbove": "你輸入的 % 比數據表建議大。間隙太大，材料會被拉伸撕裂，產生飽滿連續的大毛邊。",
+    "noDataCustom": "數據表沒有這個厚度的數值，結果依你輸入的 % 計算。這種材料的資料範圍是 {min}–{max} {unit}。",
+    "noDataReference": "數據表沒有這個厚度的數值，先以 {pct}% 作為參考。你可以在上方輸入自己的 %。這種材料的資料範圍是 {min}–{max} {unit}。"
   },
   "materials": {
     "mild-steel": "低碳鋼（冷軋）",
